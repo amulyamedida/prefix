@@ -1,38 +1,120 @@
-.App {
-  text-align: center;
+/* App.css - simple clean styles */
+:root {
+  --bg: #f7f9fb;
+  --card: #ffffff;
+  --accent: #2f80ed;
+  --danger: #e74c3c;
+  --text: #1f2937;
+  --muted: #6b7280;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+* { box-sizing: border-box; }
+body, html, #root { height: 100%; margin: 0; font-family: Inter, Arial, sans-serif; background: var(--bg); color: var(--text); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.app {
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  padding: 40px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 620px;
+  background: var(--card);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(31,41,55,0.06);
+  padding: 24px;
+}
+
+.title {
+  margin: 0 0 16px;
+  font-size: 28px;
+  text-align: left;
+}
+
+.input-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+}
+
+.btn {
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.add-btn {
+  background: var(--accent);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.small { padding: 6px 8px; font-size: 14px; }
+.danger { background: var(--danger); color: white; }
+.btn.small { background: #eef2ff; color: var(--text); border: 1px solid #e6e9f2; }
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.count { color: var(--muted); font-size: 14px; }
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #f1f3f5;
+  margin-bottom: 10px;
+}
+
+.todo-item.done {
+  opacity: 0.75;
+  background: linear-gradient(90deg, rgba(239,246,255,0.6), rgba(247,250,255,0.6));
+  text-decoration: line-through;
+}
+
+.todo-text {
+  margin-left: 8px;
+  font-size: 16px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 16px 0;
+}
+
+.footer {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13px;
 }
